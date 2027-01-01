@@ -7,6 +7,7 @@ LLMAgent is the core agent class in Mesa-LLM that extends Mesa's base Agent clas
 ```python
 from mesa_llm.llm_agent import LLMAgent
 from mesa_llm.reasoning.cot import CoTReasoning
+from mesa_llm.memory.episodic_memory import EpisodicMemory
 
 class MyAgent(LLMAgent):
    def __init__(self, model, **kwargs):
@@ -25,7 +26,7 @@ class MyAgent(LLMAgent):
       self.memory = EpisodicMemory(
             agent=self,
             llm_model="openai/gpt-4o-mini",
-            max_memory=20
+            max_capacity=20
       )
 
    def step(self):
